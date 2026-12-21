@@ -14,7 +14,17 @@
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-html { scroll-behavior: smooth; }
+/* Magnetic scrolling: the page always settles on a full section (cover or about).
+   Native CSS scroll snapping, so no JavaScript and no lag. */
+html {
+  scroll-behavior: smooth;
+  scroll-snap-type: y mandatory;
+}
+
+.hero,
+.about {
+  scroll-snap-align: start;
+}
 
 body {
   background: var(--bg);
