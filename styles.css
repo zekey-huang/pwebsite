@@ -7,7 +7,6 @@
 
   --font-display: "Syne", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
-  --font-type: "IBM Plex Mono", ui-monospace, monospace;     /* even monospace, for the about paragraph */
   --gutter: clamp(1.5rem, 6vw, 7rem);                       /* shared left/right page margin */
 }
 
@@ -117,12 +116,13 @@ body::before {
 }
 
 .about p {
-  font-family: var(--font-type);
-  font-weight: 300;
+  font-family: var(--font-display);
+  font-weight: 400;
   text-align: center;
-  font-size: clamp(1.12rem, 2.55vw, 2.55rem);
-  line-height: 1.45;
-  max-width: 54ch;
+  font-size: clamp(1.05rem, 2.2vw, 2.15rem);
+  line-height: 1.5;
+  letter-spacing: -0.005em;
+  max-width: 44ch;
   color: var(--fg);
 }
 
