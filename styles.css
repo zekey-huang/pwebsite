@@ -221,7 +221,6 @@ body::before {
   background: var(--accent);
   transform-origin: left;
   transform: scaleX(0.25);
-  transition: transform 0.2s linear;
 }
 
 /* Phones and reduced motion: no pinning, just a row you swipe, card by card */
