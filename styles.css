@@ -131,22 +131,21 @@ body::before {
 .about p span { display: block; }
 .about p span + span { margin-top: 0.45em; }
 
-/* Diagonal stagger: each sentence is a narrow column, stepped further right than the last,
-   so the paragraph runs from the top-left corner down to the bottom right. */
-.about p > span {
-  --col: min(27ch, 100%);
-  max-width: var(--col);
-  margin-left: calc((100% - var(--col)) * var(--i) / 4);
+/* Diagonal lean: every line starts (and ends) a step further right than the line above.
+   Two invisible wedges, sized by a small script to the text's height, do the pushing:
+   the left one widens going down, the right one narrows, so each line keeps the same width. */
+.about p { --col: min(30ch, 100%); }
+.about p .lean {
+  display: block;
+  width: calc(100% - var(--col));
+  height: var(--lean-h, 0);
 }
-.about p > span:nth-child(1) { --i: 0; }
-.about p > span:nth-child(2) { --i: 1; }
-.about p > span:nth-child(3) { --i: 2; }
-.about p > span:nth-child(4) { --i: 3; }
-.about p > span:nth-child(5) { --i: 4; }
+.about p .lean-l { float: left;  shape-outside: polygon(0 0, 0 100%, 100% 100%); }
+.about p .lean-r { float: right; shape-outside: polygon(0 0, 100% 0, 100% 100%); }
 
-/* Phones are too narrow for a wide cascade: use a gentle step instead */
+/* Phones are narrow: a gentler lean keeps the lines from getting too short */
 @media (max-width: 760px) {
-  .about p > span { --col: 88%; }
+  .about p { --col: 84%; }
 }
 
 /* Typewriter: letters are hidden (but still take up space, so nothing jumps)

@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
 
-  <link rel="stylesheet" href="styles.css?v=26">
+  <link rel="stylesheet" href="styles.css?v=27">
 </head>
 <body>
   <main>
@@ -52,6 +52,7 @@
     <!-- About -->
     <section class="about" id="about">
       <p>
+        <i class="lean lean-l" aria-hidden="true"></i><i class="lean lean-r" aria-hidden="true"></i>
         <span>Hi, I am Zekey.</span>
         <span>I build software, but what I'm really chasing is bigger than just building products.</span>
         <span>In a time where it is increasingly easy to spend time by yourself and consume online material,
@@ -115,6 +116,24 @@
         if (!raf) raf = requestAnimationFrame(tick);
       }, { passive: true });
       draw();
+    })();
+  </script>
+
+  <!-- Lean: two invisible slanted wedges on either side of the paragraph push every line a
+       little further right than the one above it. They just need to be as tall as the text. -->
+  <script>
+    (() => {
+      const p = document.querySelector('.about p');
+      const fit = () => {
+        p.style.setProperty('--lean-h', '9999px');   // wedges first reach past the text...
+        const spans = p.querySelectorAll(':scope > span');
+        const top = spans[0].getBoundingClientRect().top;
+        const bottom = spans[spans.length - 1].getBoundingClientRect().bottom;
+        p.style.setProperty('--lean-h', `${Math.ceil(bottom - top)}px`);  // ...then match it exactly
+      };
+      fit();
+      document.fonts.ready.then(fit);
+      addEventListener('resize', fit, { passive: true });
     })();
   </script>
 
