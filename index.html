@@ -124,8 +124,8 @@
     (() => {
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       const p = document.querySelector('.about p');
-      const CHAR_MS = 9;        // time per letter
-      const SENTENCE_MS = 180;  // extra pause at the end of each sentence
+      const CHAR_MS = 13;       // time per letter
+      const SENTENCE_MS = 240;  // extra pause at the end of each sentence
       const chars = [], times = [];
       let t = 0;
 
