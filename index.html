@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600&family=JetBrains+Mono:wght@400;600&family=IBM+Plex+Mono:wght@300&display=swap">
 
-  <link rel="stylesheet" href="styles.css?v=15">
+  <link rel="stylesheet" href="styles.css?v=17">
 </head>
 <body>
   <main>
@@ -47,6 +47,40 @@
       </p>
     </section>
   </main>
+
+  <!-- Fly-out: as you scroll, "Hi, I'm" lifts away, then Zekey exits left and Huang exits right.
+       Tied to scroll position, so scrolling back up reverses it. Transforms only, so it stays smooth. -->
+  <script>
+    (() => {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const hero = document.querySelector('.hero');
+      const hi = document.querySelector('.greeting');
+      const first = document.querySelector('.name .first');
+      const last = document.querySelector('.name .last');
+      const tag = document.querySelector('.tagline');
+      const clamp = (v) => Math.min(1, Math.max(0, v));
+      const ease = (t) => t * t * (3 - 2 * t);                 // smooth start and stop
+      const part = (p, a, b) => ease(clamp((p - a) / (b - a))); // progress within [a, b]
+      let ticking = false;
+
+      const update = () => {
+        ticking = false;
+        const p = clamp(scrollY / (hero.offsetHeight * 0.75));
+        const h = part(p, 0, 0.45);     // greeting goes first
+        const n = part(p, 0.15, 1);     // then the name splits
+        hi.style.transform = `translateY(${-h * 40}vh)`;
+        hi.style.opacity = 1 - h;
+        first.style.transform = `translateX(${-n * 110}vw)`;
+        last.style.transform = `translateX(${n * 110}vw)`;
+        tag.style.opacity = 1 - part(p, 0, 0.5);
+      };
+
+      addEventListener('scroll', () => {
+        if (!ticking) { ticking = true; requestAnimationFrame(update); }
+      }, { passive: true });
+      update();
+    })();
+  </script>
 
   <!-- Magnetic scroll: any scroll gesture jumps a whole section up or down. -->
   <script>
