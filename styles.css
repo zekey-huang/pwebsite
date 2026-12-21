@@ -23,7 +23,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-.greeting, .name span, .tagline { will-change: transform, opacity; }
+.greeting, .name span, .tagline, .meta { will-change: transform, opacity; }
 
 /* A very faint glow so the black has some depth. Pure CSS, no images, no animation. */
 body::before {
@@ -73,6 +73,17 @@ body::before {
   padding-left: 0.35em;           /* slight offset for a dynamic, forward-leaning feel */
 }
 
+/* School and focus, under the name */
+.meta {
+  margin: 2rem 0 0 0.35rem;
+  font: 400 clamp(0.85rem, 1.15vw, 1.05rem)/1.6 var(--font-mono);
+  letter-spacing: 0.02em;
+  color: var(--fg);
+}
+
+.meta span { display: block; }
+.meta span + span { opacity: 0.55; }
+
 /* ---------- Right-side words ---------- */
 .tagline {
   position: absolute;
@@ -80,14 +91,6 @@ body::before {
   bottom: clamp(4rem, 15vh, 10rem);   /* lower right, clear of the name */
   max-width: 21rem;
   text-align: right;
-}
-
-.tagline .role {
-  font: 400 0.75rem/1 var(--font-mono);
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 1rem;
 }
 
 .tagline .line {
@@ -161,3 +164,27 @@ body::before {
   animation: caret-blink 0.9s steps(1) infinite;
 }
 @keyframes caret-blink { 50% { opacity: 0; } }
+
+/* ---------- Contact icons, top right ---------- */
+.socials {
+  position: fixed;
+  top: 1.5rem;
+  right: var(--gutter);
+  z-index: 10;
+  display: flex;
+  gap: 1.1rem;
+}
+
+.socials a {
+  display: block;
+  width: 1.15rem;
+  height: 1.15rem;
+  color: var(--fg);
+  opacity: 0.45;
+  transition: opacity 0.15s, color 0.15s;
+}
+
+.socials a:hover,
+.socials a:focus-visible { opacity: 1; color: var(--accent); }
+
+.socials svg { width: 100%; height: 100%; display: block; }
