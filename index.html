@@ -148,26 +148,28 @@
   </script>
 
   <!-- Scrub-then-snap: between the cover and the about section the page follows your scroll,
-       so the fly-out tracks it (and reverses if you scroll back). The moment you let go,
-       it glides to whichever section fills more of the screen. -->
+       so the fly-out tracks it (and reverses if you scroll back). When you let go, it glides to
+       whichever section you're headed for: a flick carries through, a gentle release goes to
+       whichever section fills more of the screen. Holding still mid-scroll doesn't snap. -->
   <script>
     (() => {
       const about = document.getElementById('about');
       const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
       const ease = (t) => 1 - Math.pow(1 - t, 3);
+      const HOLD_MS = 700;    // trackpad: this long with no movement counts as letting go
+      const WHEEL_MS = 90;    // mouse wheel: snap almost as soon as the wheel stops
       let idle, quiet, raf = 0, gliding = false, absorbing = false, touching = false;
-      let deltas = [], lastWheelAt = 0;
+      let deltas = [], lastWheelAt = 0, trackpad = false, lastDelta = 0;
 
       const inZone = (y) => y > 1 && y < about.offsetTop - 1;
-
       const stopGlide = () => { cancelAnimationFrame(raf); gliding = false; };
 
-      // Glide to the nearer section: past halfway goes to About, otherwise back to the cover.
-      const settle = () => {
+      // fling = how far the leftover momentum would have carried the page (signed px).
+      const settle = (fling = 0) => {
         clearTimeout(idle);
         const top = about.offsetTop, from = scrollY;
         if (touching || gliding || !inZone(from)) return;
-        const to = from > top / 2 ? top : 0;
+        const to = from + fling > top / 2 ? top : 0;
         if (reduce) { scrollTo({ top: to, behavior: 'instant' }); return; }
         const dur = 260 + 320 * Math.abs(to - from) / top;
         const t0 = performance.now();
@@ -178,9 +180,20 @@
           if (k < 1) { raf = requestAnimationFrame(step); return; }
           gliding = false;
           clearTimeout(quiet);
-          quiet = setTimeout(() => { absorbing = false; }, 140);   // stop swallowing once momentum is gone
+          quiet = setTimeout(() => { absorbing = false; }, 160);   // stop swallowing once momentum is gone
         };
         raf = requestAnimationFrame(step);
+      };
+
+      // Momentum after lift-off decays smoothly: each step is a steady fraction of the last.
+      const coasting = () => {
+        const n = deltas.length;
+        if (n < 6) return false;
+        for (let i = n - 5; i < n; i++) {
+          const r = deltas[i] / deltas[i - 1];
+          if (!(r > 0.7 && r < 0.995)) return false;
+        }
+        return true;
       };
 
       addEventListener('wheel', (e) => {
@@ -189,28 +202,40 @@
         if (absorbing) {
           e.preventDefault();
           clearTimeout(quiet);
-          quiet = setTimeout(() => { if (!gliding) absorbing = false; }, 140);
+          quiet = setTimeout(() => { if (!gliding) absorbing = false; }, 160);
           return;
         }
-        if (now - lastWheelAt > 120) deltas = [];   // a new gesture
+        if (now - lastWheelAt > 150) { deltas = []; trackpad = false; }   // a new gesture
         lastWheelAt = now;
-        deltas.push(Math.abs(e.deltaY));
-        // Trackpad release: once the fingers lift, the deltas shrink steadily (momentum).
-        const n = deltas.length;
-        if (n >= 5 && deltas[n - 1] < deltas[n - 2] && deltas[n - 2] < deltas[n - 3] && deltas[n - 3] < deltas[n - 4]) {
-          requestAnimationFrame(settle);
+        const d = e.deltaY;
+        if (!Number.isInteger(d) || Math.abs(d) < 40) trackpad = true;
+        deltas.push(Math.abs(d));
+        lastDelta = d;
+        if (trackpad && inZone(scrollY) && coasting()) {
+          const fling = Math.sign(d) * Math.abs(d) * 14;   // rough distance the coast would cover
+          requestAnimationFrame(() => settle(fling));
         }
       }, { passive: false });
 
-      // Mouse wheels and anything else: settle as soon as scrolling pauses.
+      // Fallback: once scrolling pauses, snap. Short for mouse wheels, long for trackpads
+      // so a finger resting mid-scroll isn't mistaken for letting go.
       addEventListener('scroll', () => {
         if (gliding || touching) return;
         clearTimeout(idle);
-        idle = setTimeout(settle, 90);
+        idle = setTimeout(() => settle(0), trackpad ? HOLD_MS : WHEEL_MS);
       }, { passive: true });
 
-      addEventListener('touchstart', () => { touching = true; stopGlide(); absorbing = false; }, { passive: true });
-      addEventListener('touchend', () => { touching = false; settle(); }, { passive: true });
+      let touchY = 0, touchT = 0, v = 0;
+      addEventListener('touchstart', (e) => {
+        touching = true; stopGlide(); absorbing = false;
+        touchY = e.touches[0].clientY; touchT = performance.now(); v = 0;
+      }, { passive: true });
+      addEventListener('touchmove', (e) => {
+        const y = e.touches[0].clientY, t = performance.now();
+        if (t > touchT) v = (touchY - y) / (t - touchT);   // px per ms, positive = scrolling down
+        touchY = y; touchT = t;
+      }, { passive: true });
+      addEventListener('touchend', () => { touching = false; settle(v * 250); }, { passive: true });
     })();
   </script>
 
