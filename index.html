@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zekey Huang</title>
+  <meta name="description" content="Zekey Huang — developer.">
+  <meta name="theme-color" content="#000000">
+
+  <!-- Fonts: browsers only download the font that's actually in use, so listing several stays fast. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700&family=Chakra+Petch:ital,wght@1,700&family=Exo+2:ital,wght@1,800&family=Instrument+Serif:ital@1&family=Saira:ital,wght@1,800&family=JetBrains+Mono:wght@400&display=swap">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="hero">
+    <h1 class="name">
+      <span class="first">Zekey</span>
+      <span class="last">Huang</span>
+    </h1>
+  </main>
+
+  <!-- Font picker: click a label or press 1–5. Delete this <nav> + the script once you settle on one. -->
+  <nav class="font-picker" aria-label="Choose display font">
+    <button data-font="exo">1 Exo 2</button>
+    <button data-font="chakra">2 Chakra Petch</button>
+    <button data-font="saira">3 Saira</button>
+    <button data-font="barlow">4 Barlow Cond.</button>
+    <button data-font="serif">5 Instrument Serif</button>
+  </nav>
+
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const buttons = [...document.querySelectorAll('.font-picker button')];
+      const set = (font) => {
+        root.dataset.font = font;
+        buttons.forEach(b => b.classList.toggle('active', b.dataset.font === font));
+        try { localStorage.setItem('font', font); } catch {}
+      };
+      let saved = null;
+      try { saved = localStorage.getItem('font'); } catch {}
+      set(saved || 'exo');
+      buttons.forEach(b => b.addEventListener('click', () => set(b.dataset.font)));
+      addEventListener('keydown', (e) => {
+        const i = Number(e.key) - 1;
+        if (buttons[i]) set(buttons[i].dataset.font);
+      });
+    })();
+  </script>
+</body>
+</html>
