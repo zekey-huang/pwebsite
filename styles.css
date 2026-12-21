@@ -45,9 +45,9 @@ body::before {
   padding-left: var(--gutter);    /* left side */
 }
 
-/* Nudges the name block up from dead-center toward the upper left */
+/* Nudges the name block a little below center */
 .intro {
-  transform: translateY(-9vh);
+  transform: translateY(4vh);
 }
 
 .greeting {
@@ -107,21 +107,6 @@ body::before {
 @media (max-width: 760px) {
   .tagline { max-width: 17rem; }
 }
-
-/* ---------- Scroll hint ---------- */
-.scroll-hint {
-  position: absolute;
-  left: var(--gutter);
-  bottom: 1.25rem;
-  font: 400 0.7rem/1 var(--font-mono);
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--muted);
-  text-decoration: none;
-  transition: color 0.15s;
-}
-
-.scroll-hint:hover { color: var(--fg); }
 
 /* ---------- About ---------- */
 .about {
