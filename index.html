@@ -59,15 +59,15 @@
       const last = document.querySelector('.name .last');
       const tag = document.querySelector('.tagline');
       const clamp = (v) => Math.min(1, Math.max(0, v));
-      const ease = (t) => t * t * (3 - 2 * t);                 // smooth start and stop
+      const ease = (t) => 1 - Math.pow(1 - t, 3);              // moves right away, then eases to a stop
       const part = (p, a, b) => ease(clamp((p - a) / (b - a))); // progress within [a, b]
       let ticking = false;
 
       const update = () => {
         ticking = false;
-        const p = clamp(scrollY / (hero.offsetHeight * 0.75));
-        const h = part(p, 0, 0.45);     // greeting goes first
-        const n = part(p, 0.15, 1);     // then the name splits
+        const p = clamp(scrollY / (hero.offsetHeight * 0.6));
+        const h = part(p, 0, 0.35);     // greeting goes first
+        const n = part(p, 0.03, 1);     // the name splits almost immediately
         hi.style.transform = `translateY(${-h * 40}vh)`;
         hi.style.opacity = 1 - h;
         first.style.transform = `translateX(${-n * 110}vw)`;
