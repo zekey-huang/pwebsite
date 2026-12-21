@@ -7,12 +7,12 @@
   <meta name="description" content="Zekey Huang — developer.">
   <meta name="theme-color" content="#000000">
 
-  <!-- Fonts: browsers only download the font that's actually in use, so listing several stays fast. -->
+  <!-- Fonts: Syne (name), JetBrains Mono (small labels), Courier Prime (about paragraph) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700&family=Chakra+Petch:ital,wght@1,700&family=Exo+2:ital,wght@1,800&family=Instrument+Serif:ital@1&family=Saira:ital,wght@1,800&family=Syne:wght@600&family=JetBrains+Mono:wght@400;600&family=Courier+Prime:ital,wght@0,400;1,400&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600&family=JetBrains+Mono:wght@400;600&family=Courier+Prime:ital,wght@0,400;1,400&display=swap">
 
-  <link rel="stylesheet" href="styles.css?v=8">
+  <link rel="stylesheet" href="styles.css?v=9">
 </head>
 <body>
   <main>
@@ -32,15 +32,6 @@
 
       <a class="scroll-hint" href="#about">Scroll &darr;</a>
 
-      <!-- Font picker: click a label or press 1–6. Delete this <nav> + the script once you settle on one. -->
-      <nav class="font-picker" aria-label="Choose display font">
-        <button data-font="syne">1 Syne</button>
-        <button data-font="exo">2 Exo 2</button>
-        <button data-font="chakra">3 Chakra Petch</button>
-        <button data-font="saira">4 Saira</button>
-        <button data-font="barlow">5 Barlow Cond.</button>
-        <button data-font="serif">6 Instrument Serif</button>
-      </nav>
     </section>
 
     <!-- About: draft intro, rewrite in your own words -->
@@ -56,25 +47,5 @@
     </section>
   </main>
 
-  <script>
-    (() => {
-      const root = document.documentElement;
-      const buttons = [...document.querySelectorAll('.font-picker button')];
-      const KEY = 'font-choice';   // only set when the visitor picks a font themselves
-      const set = (font, remember) => {
-        root.dataset.font = font;
-        buttons.forEach(b => b.classList.toggle('active', b.dataset.font === font));
-        if (remember) try { localStorage.setItem(KEY, font); } catch {}
-      };
-      let saved = null;
-      try { saved = localStorage.getItem(KEY); localStorage.removeItem('font'); } catch {}
-      set(saved || 'syne', false);
-      buttons.forEach(b => b.addEventListener('click', () => set(b.dataset.font, true)));
-      addEventListener('keydown', (e) => {
-        const i = Number(e.key) - 1;
-        if (buttons[i]) set(buttons[i].dataset.font, true);
-      });
-    })();
-  </script>
 </body>
 </html>

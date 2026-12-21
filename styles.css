@@ -5,26 +5,11 @@
   --muted: #4a4d55;
   --accent: #6fe3ff;      /* arc-reactor cyan, used sparingly */
 
-  /* Display font options (switched via data-font on <html>) */
-  --font-syne: "Syne", system-ui, sans-serif;
-  --font-exo: "Exo 2", system-ui, sans-serif;
-  --font-chakra: "Chakra Petch", system-ui, sans-serif;
-  --font-saira: "Saira", system-ui, sans-serif;
-  --font-barlow: "Barlow Condensed", system-ui, sans-serif;
-  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-display: "Syne", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
   --font-type: "Courier Prime", "Courier New", monospace;   /* typewriter, for the about paragraph */
   --gutter: clamp(1.5rem, 6vw, 7rem);                       /* shared left/right page margin */
-
-  --font-display: var(--font-syne);
 }
-
-[data-font="syne"]   { --font-display: var(--font-syne); }
-[data-font="exo"]    { --font-display: var(--font-exo); }
-[data-font="chakra"] { --font-display: var(--font-chakra); }
-[data-font="saira"]  { --font-display: var(--font-saira); }
-[data-font="barlow"] { --font-display: var(--font-barlow); }
-[data-font="serif"]  { --font-display: var(--font-serif); }
 
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -73,10 +58,10 @@ body::before {
 .name {
   font-family: var(--font-display);
   font-style: italic;
-  font-weight: 800;
+  font-weight: 600;
   font-size: clamp(4rem, 14vw, 12rem);
   line-height: 0.88;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
 }
 
 .name span { display: block; }    /* first name stacked on top of last name */
@@ -84,10 +69,6 @@ body::before {
 .name .last {
   padding-left: 0.35em;           /* slight offset for a dynamic, forward-leaning feel */
 }
-
-[data-font="syne"] .name { font-weight: 600; letter-spacing: -0.03em; }
-[data-font="serif"] .name { font-weight: 400; letter-spacing: -0.01em; }
-[data-font="barlow"] .name { text-transform: uppercase; letter-spacing: 0; }
 
 /* ---------- Right-side words ---------- */
 .tagline {
@@ -152,34 +133,4 @@ body::before {
   line-height: 1.45;
   max-width: 54ch;
   color: var(--fg);
-}
-
-/* ---------- Font picker ---------- */
-.font-picker {
-  position: absolute;
-  right: 1.25rem;
-  bottom: 1.25rem;
-  display: flex;
-  gap: 1rem;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-}
-
-.font-picker button {
-  font: 400 0.7rem/1 var(--font-mono);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
-  background: none;
-  border: 0;
-  cursor: pointer;
-  transition: color 0.15s;
-}
-
-.font-picker button:hover { color: var(--fg); }
-.font-picker button.active { color: var(--accent); }
-
-/* The font picker is a testing tool; hide it on phones (must come after the rule above) */
-@media (max-width: 760px) {
-  .font-picker { display: none; }
 }
