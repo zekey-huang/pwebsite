@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600&family=JetBrains+Mono:wght@400;600&family=IBM+Plex+Mono:wght@300&display=swap">
 
-  <link rel="stylesheet" href="styles.css?v=18">
+  <link rel="stylesheet" href="styles.css?v=19">
 </head>
 <body>
   <main>
@@ -83,13 +83,13 @@
   </script>
 
   <!-- Typewriter: the first time the About paragraph comes into view (once per page load),
-       it types itself out very fast, with a short beat after each sentence. -->
+       it types itself out quickly, with a short beat after each sentence. -->
   <script>
     (() => {
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       const p = document.querySelector('.about p');
-      const CHAR_MS = 3;        // time per letter
-      const SENTENCE_MS = 70;   // extra pause at the end of each sentence
+      const CHAR_MS = 7;        // time per letter
+      const SENTENCE_MS = 140;  // extra pause at the end of each sentence
       const chars = [], times = [];
       let t = 0;
 
@@ -110,23 +110,38 @@
       p.classList.add('typing');
 
       const type = () => {
-        const start = performance.now();
-        let shown = 0;
+        let clock = 0, last = null, shown = 0;
         const step = (now) => {
-          const elapsed = now - start;
+          // Advance our own clock by at most ~2 frames per frame, so a stalled frame
+          // never makes a chunk of letters pop in at once; typing just resumes evenly.
+          if (last !== null) clock += Math.min(now - last, 34);
+          last = now;
           if (shown) chars[shown - 1].classList.remove('caret');
-          while (shown < chars.length && times[shown] <= elapsed) chars[shown++].classList.add('on');
-          if (shown) chars[shown - 1].classList.add('caret');
-          if (shown < chars.length) requestAnimationFrame(step);
-          else setTimeout(() => chars[shown - 1].classList.remove('caret'), 1800);
+          while (shown < chars.length && times[shown] <= clock) chars[shown++].classList.add('on');
+          if (shown < chars.length) {
+            if (shown) chars[shown - 1].classList.add('caret');
+            requestAnimationFrame(step);
+          } else {
+            p.classList.remove('typing');   // done: no cursor left behind
+          }
         };
         requestAnimationFrame(step);
       };
 
+      // Start only once the page has stopped moving, so typing doesn't
+      // compete with the glide into the section.
+      let quiet;
+      const startWhenStill = () => {
+        removeEventListener('scroll', onScroll);
+        type();
+      };
+      const onScroll = () => { clearTimeout(quiet); quiet = setTimeout(startWhenStill, 120); };
+
       const io = new IntersectionObserver(([e]) => {
         if (!e.isIntersecting) return;
         io.disconnect();
-        setTimeout(type, 250);  // let the scroll settle first
+        addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
       }, { threshold: 0.35 });
       io.observe(p);
     })();

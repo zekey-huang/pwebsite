@@ -150,14 +150,13 @@ body::before {
 .about p.typing .ch { visibility: hidden; }
 .about p.typing .ch.on { visibility: visible; }
 .about p .ch { display: inline; margin: 0; position: relative; }
-.about p .ch.caret::after {
+.about p .ch.caret::after {          /* underline cursor beneath the letter just typed */
   content: "";
   position: absolute;
-  left: 100%;
-  top: 0.12em;
-  bottom: 0.08em;
-  width: 0.08em;
-  margin-left: 0.04em;
+  left: 0;
+  right: 0;
+  bottom: -0.02em;
+  height: 0.07em;
   background: currentColor;
   animation: caret-blink 0.9s steps(1) infinite;
 }
