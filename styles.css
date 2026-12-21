@@ -4,7 +4,6 @@
   --fg: #ecedef;          /* soft white, easier on the eyes than pure #fff */
   --muted: #4a4d55;
   --accent: #6fe3ff;      /* arc-reactor cyan, used sparingly */
-  --margin: clamp(1.25rem, 3vw, 2.5rem);  /* inset for the diagonal line */
 
   /* Display font options (switched via data-font on <html>) */
   --font-syne: "Syne", system-ui, sans-serif;
@@ -54,7 +53,20 @@ body::before {
   min-height: 100dvh;
   display: flex;
   align-items: center;            /* vertical middle */
-  padding-left: clamp(1.5rem, 8vw, 9rem);  /* left side */
+  padding-left: clamp(1.5rem, 6vw, 7rem);  /* left side */
+}
+
+/* Nudges the name block up from dead-center toward the upper left */
+.intro {
+  transform: translateY(-9vh);
+}
+
+.greeting {
+  font: 400 clamp(0.8rem, 1.1vw, 1rem)/1 var(--font-mono);
+  letter-spacing: 0.08em;
+  color: var(--fg);
+  opacity: 0.6;
+  margin: 0 0 1.25rem 0.4rem;
 }
 
 .name {
@@ -75,21 +87,6 @@ body::before {
 [data-font="syne"] .name { font-weight: 600; letter-spacing: -0.03em; }
 [data-font="serif"] .name { font-weight: 400; letter-spacing: -0.01em; }
 [data-font="barlow"] .name { text-transform: uppercase; letter-spacing: 0; }
-
-/* ---------- Diagonal line ---------- */
-.slash {
-  position: fixed;
-  inset: var(--margin);
-  width: calc(100% - 2 * var(--margin));
-  height: calc(100% - 2 * var(--margin));
-  pointer-events: none;
-}
-
-.slash line {
-  stroke: var(--fg);
-  stroke-width: 1;
-  opacity: 0.55;
-}
 
 /* ---------- Right-side words ---------- */
 .tagline {
