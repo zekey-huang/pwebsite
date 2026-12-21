@@ -160,12 +160,13 @@
       const WHEEL_MS = 90;    // mouse wheel: snap almost as soon as the wheel stops
       let idle, quiet, raf = 0, gliding = false, absorbing = false, touching = false;
       let deltas = [], lastWheelAt = 0, trackpad = false, lastDelta = 0;
+      let absorbDir = 0, absorbLast = 0, absorbStart = 0;   // what the leftover momentum looks like
 
       const inZone = (y) => y > 1 && y < about.offsetTop - 1;
       const stopGlide = () => { cancelAnimationFrame(raf); gliding = false; };
 
       // fling = how far the leftover momentum would have carried the page (signed px).
-      const settle = (fling = 0) => {
+      const settle = (fling = 0, coast = false) => {
         clearTimeout(idle);
         const top = about.offsetTop, from = scrollY;
         if (touching || gliding || !inZone(from)) return;
@@ -173,7 +174,9 @@
         if (reduce) { scrollTo({ top: to, behavior: 'instant' }); return; }
         const dur = 260 + 320 * Math.abs(to - from) / top;
         const t0 = performance.now();
-        gliding = absorbing = true;
+        gliding = true;
+        absorbing = coast;                   // only trackpad coasts leave momentum to swallow
+        absorbDir = Math.sign(lastDelta); absorbLast = Math.abs(lastDelta); absorbStart = performance.now();
         const step = (now) => {
           const k = Math.min(1, (now - t0) / dur);
           scrollTo({ top: from + (to - from) * ease(k), behavior: 'instant' });
@@ -188,7 +191,7 @@
       // Momentum after lift-off decays smoothly: each step is a steady fraction of the last.
       const coasting = () => {
         const n = deltas.length;
-        if (n < 6) return false;
+        if (n < 6 || deltas[n - 1] > 0.75 * Math.max(...deltas)) return false;   // momentum fades from a peak
         for (let i = n - 5; i < n; i++) {
           const r = deltas[i] / deltas[i - 1];
           if (!(r > 0.7 && r < 0.995)) return false;
@@ -200,11 +203,19 @@
         const now = performance.now();
         // Swallow the leftover trackpad momentum during and right after a glide.
         if (absorbing) {
-          e.preventDefault();
-          clearTimeout(quiet);
-          quiet = setTimeout(() => { if (!gliding) absorbing = false; }, 160);
-          return;
+          const a = Math.abs(e.deltaY);
+          const sameCoast = Math.sign(e.deltaY) === absorbDir && a <= absorbLast * 1.1 + 1 && now - absorbStart < 1200;
+          if (sameCoast) {
+            absorbLast = a;
+            e.preventDefault();
+            clearTimeout(quiet);
+            quiet = setTimeout(() => { if (!gliding) absorbing = false; }, 160);
+            return;
+          }
+          // Anything else is a fresh scroll from you: stop gliding and let it through.
+          absorbing = false; stopGlide(); deltas = [];
         }
+        if (gliding) stopGlide();                                         // your scroll wins over a glide
         if (now - lastWheelAt > 150) { deltas = []; trackpad = false; }   // a new gesture
         lastWheelAt = now;
         const d = e.deltaY;
@@ -213,7 +224,7 @@
         lastDelta = d;
         if (trackpad && inZone(scrollY) && coasting()) {
           const fling = Math.sign(d) * Math.abs(d) * 14;   // rough distance the coast would cover
-          requestAnimationFrame(() => settle(fling));
+          requestAnimationFrame(() => settle(fling, true));
         }
       }, { passive: false });
 
