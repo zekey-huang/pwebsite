@@ -41,14 +41,11 @@ body::before {
   min-height: 100vh;
   min-height: 100dvh;
   display: flex;
-  align-items: center;            /* vertical middle */
-  padding-left: var(--gutter);    /* left side */
+  align-items: flex-end;          /* name sits toward the bottom... */
+  padding-left: var(--gutter);    /* ...left */
+  padding-bottom: clamp(3rem, 11vh, 8rem);
 }
 
-/* Nudges the name block a little below center */
-.intro {
-  transform: translateY(4vh);
-}
 
 .greeting {
   font: italic 500 clamp(1.4rem, 2.5vw, 2.3rem)/1 var(--font-display);
@@ -88,7 +85,7 @@ body::before {
 .tagline {
   position: absolute;
   right: var(--gutter);
-  bottom: clamp(4rem, 15vh, 10rem);   /* lower right, clear of the name */
+  top: 5rem;                          /* top right, just under the contact icons */
   max-width: 21rem;
   text-align: right;
 }
