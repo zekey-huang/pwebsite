@@ -6,6 +6,7 @@
   --accent: #6fe3ff;      /* arc-reactor cyan, used sparingly */
 
   /* Display font options (switched via data-font on <html>) */
+  --font-syne: "Syne", system-ui, sans-serif;
   --font-exo: "Exo 2", system-ui, sans-serif;
   --font-chakra: "Chakra Petch", system-ui, sans-serif;
   --font-saira: "Saira", system-ui, sans-serif;
@@ -13,9 +14,10 @@
   --font-serif: "Instrument Serif", Georgia, serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
-  --font-display: var(--font-exo);
+  --font-display: var(--font-syne);
 }
 
+[data-font="syne"]   { --font-display: var(--font-syne); }
 [data-font="exo"]    { --font-display: var(--font-exo); }
 [data-font="chakra"] { --font-display: var(--font-chakra); }
 [data-font="saira"]  { --font-display: var(--font-saira); }
@@ -69,6 +71,7 @@ body::before {
   padding-left: 0.35em;           /* slight offset for a dynamic, forward-leaning feel */
 }
 
+[data-font="syne"] .name { font-weight: 600; letter-spacing: -0.03em; }
 [data-font="serif"] .name { font-weight: 400; letter-spacing: -0.01em; }
 [data-font="barlow"] .name { text-transform: uppercase; letter-spacing: 0; }
 
