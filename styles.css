@@ -148,7 +148,7 @@ body::before {
 }
 @keyframes caret-blink { 50% { opacity: 0; } }
 
-/* ---------- Selected work: pinned sideways gallery ---------- */
+/* ---------- Projects: pinned sideways gallery ---------- */
 .gallery { position: relative; }
 
 .gallery-pin {
@@ -163,21 +163,7 @@ body::before {
   gap: clamp(1.5rem, 4vh, 2.8rem);
 }
 
-.gallery-head,
 .gallery-bar { margin: 0 var(--gutter); }
-
-.gallery-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  font: 400 0.8rem/1 var(--font-mono);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--fg);
-}
-.gallery-head h2 { margin: 0; font: inherit; opacity: 0.5; }
-.gallery-count { opacity: 0.5; }
-.gallery-count b { font-weight: 400; color: var(--accent); }
 
 .gallery-track {
   display: flex;
@@ -191,29 +177,22 @@ body::before {
   width: clamp(19rem, 34vw, 31rem);
   display: flex;
   flex-direction: column;
+  min-height: clamp(17rem, 46vh, 25rem);
   border: 1px solid rgba(236, 237, 239, 0.1);
   background: rgba(236, 237, 239, 0.015);
   transition: border-color 0.25s;
 }
 .card:hover { border-color: rgba(111, 227, 255, 0.45); }
 
-.card-art {
-  aspect-ratio: 16 / 10;
-  max-height: 38vh;
-  display: grid;
-  place-items: center;
-  border-bottom: 1px solid rgba(236, 237, 239, 0.08);
-  color: var(--fg);
-  overflow: hidden;
+.card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.5rem, 3vh, 2.2rem) clamp(1.3rem, 2.2vw, 2rem);
 }
-.card-art svg { width: 88%; height: 88%; transition: transform 0.5s; }
-.card:hover .card-art svg { transform: scale(1.04); }
-
-.card-body { padding: clamp(1.2rem, 2.4vh, 1.7rem) clamp(1.2rem, 2vw, 1.7rem); }
-.card-num { font: 400 0.75rem/1 var(--font-mono); opacity: 0.4; }
 .card h3 {
-  margin: 0.6rem 0 0.7rem;
-  font: italic 600 clamp(1.6rem, 2.6vw, 2.4rem)/1.05 var(--font-display);
+  margin: 0 0 1rem;
+  font: italic 600 clamp(1.9rem, 3vw, 2.8rem)/1.05 var(--font-display);
   letter-spacing: -0.02em;
 }
 .card-body > p:not([class]) {
@@ -221,7 +200,7 @@ body::before {
   font: 400 clamp(0.9rem, 1.05vw, 1rem)/1.55 var(--font-display);
   opacity: 0.68;
 }
-.card-stack { margin: 0 0 1rem; font: 400 0.75rem/1.6 var(--font-mono); opacity: 0.5; }
+.card-stack { margin: auto 0 1rem; font: 400 0.75rem/1.6 var(--font-mono); opacity: 0.5; }
 .card-links { margin: 0; display: flex; gap: 1.3rem; }
 .card-links a {
   font: 400 0.75rem/1 var(--font-mono);
@@ -258,7 +237,6 @@ body::before {
   }
   .gallery-track::-webkit-scrollbar { display: none; }
   .card { flex: 0 0 auto; width: min(82vw, 24rem); scroll-snap-align: start; }
-  .card-art { max-height: none; }
 }
 
 /* ---------- Contact icons, top right ---------- */
