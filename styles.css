@@ -132,7 +132,7 @@ body::before {
   font-family: var(--font-type);
   font-weight: 300;
   text-align: center;
-  font-size: clamp(1.3rem, 3vw, 3rem);
+  font-size: clamp(1.22rem, 2.8vw, 2.8rem);
   line-height: 1.45;
   max-width: 54ch;
   color: var(--fg);
