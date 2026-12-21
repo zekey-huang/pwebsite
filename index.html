@@ -36,18 +36,19 @@
     (() => {
       const root = document.documentElement;
       const buttons = [...document.querySelectorAll('.font-picker button')];
-      const set = (font) => {
+      const KEY = 'font-choice';   // only set when the visitor picks a font themselves
+      const set = (font, remember) => {
         root.dataset.font = font;
         buttons.forEach(b => b.classList.toggle('active', b.dataset.font === font));
-        try { localStorage.setItem('font', font); } catch {}
+        if (remember) try { localStorage.setItem(KEY, font); } catch {}
       };
       let saved = null;
-      try { saved = localStorage.getItem('font'); } catch {}
-      set(saved || 'syne');
-      buttons.forEach(b => b.addEventListener('click', () => set(b.dataset.font)));
+      try { saved = localStorage.getItem(KEY); localStorage.removeItem('font'); } catch {}
+      set(saved || 'syne', false);
+      buttons.forEach(b => b.addEventListener('click', () => set(b.dataset.font, true)));
       addEventListener('keydown', (e) => {
         const i = Number(e.key) - 1;
-        if (buttons[i]) set(buttons[i].dataset.font);
+        if (buttons[i]) set(buttons[i].dataset.font, true);
       });
     })();
   </script>
