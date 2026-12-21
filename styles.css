@@ -137,3 +137,7 @@ body::before {
   max-width: 54ch;
   color: var(--fg);
 }
+
+/* Each sentence on its own line, with a slight gap between them */
+.about p span { display: block; }
+.about p span + span { margin-top: 0.45em; }
