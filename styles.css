@@ -112,41 +112,23 @@ body::before {
   display: flex;
   align-items: center;
   justify-content: center;        /* paragraph sits in the middle of the page */
-  padding: 4.5rem var(--gutter);
+  padding: 6rem var(--gutter);
 }
 
 .about p {
   font-family: var(--font-display);
-  font-style: italic;
   font-weight: 400;
-  text-align: left;
-  font-size: clamp(1.2rem, min(2.6vw, 3.5vh), 2.6rem);   /* also fits short screens */
-  line-height: 1.45;
+  text-align: center;
+  font-size: clamp(1.05rem, 2.2vw, 2.15rem);
+  line-height: 1.5;
   letter-spacing: -0.005em;
-  width: 100%;
+  max-width: 44ch;
   color: var(--fg);
 }
 
 /* Each sentence on its own line, with a slight gap between them */
 .about p span { display: block; }
 .about p span + span { margin-top: 0.45em; }
-
-/* Diagonal lean: every line starts (and ends) a step further right than the line above.
-   Two invisible wedges, sized by a small script to the text's height, do the pushing:
-   the left one widens going down, the right one narrows, so each line keeps the same width. */
-.about p { --col: min(30ch, 100%); }
-.about p .lean {
-  display: block;
-  width: calc(100% - var(--col));
-  height: var(--lean-h, 0);
-}
-.about p .lean-l { float: left;  shape-outside: polygon(0 0, 0 100%, 100% 100%); }
-.about p .lean-r { float: right; shape-outside: polygon(0 0, 100% 0, 100% 100%); }
-
-/* Phones are narrow: a gentler lean keeps the lines from getting too short */
-@media (max-width: 760px) {
-  .about p { --col: 84%; }
-}
 
 /* Typewriter: letters are hidden (but still take up space, so nothing jumps)
    and switched on one by one. Only applies once the script has prepared them. */
