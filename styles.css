@@ -148,69 +148,83 @@ body::before {
 }
 @keyframes caret-blink { 50% { opacity: 0; } }
 
-/* ---------- Projects ---------- */
-.projects {
-  padding: clamp(5rem, 14vh, 9rem) var(--gutter) clamp(5rem, 16vh, 10rem);
-  max-width: 78rem;
-  margin: 0 auto;
+/* ---------- Selected work: pinned sideways gallery ---------- */
+.gallery { position: relative; }
+
+.gallery-pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(1.5rem, 4vh, 2.8rem);
 }
 
-.projects-head {
+.gallery-head,
+.gallery-bar { margin: 0 var(--gutter); }
+
+.gallery-head {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  padding-bottom: 1.2rem;
   font: 400 0.8rem/1 var(--font-mono);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--fg);
-  opacity: 0.5;
 }
-.projects-head h2 { margin: 0; font: inherit; }
+.gallery-head h2 { margin: 0; font: inherit; opacity: 0.5; }
+.gallery-count { opacity: 0.5; }
+.gallery-count b { font-weight: 400; color: var(--accent); }
 
-.project {
+.gallery-track {
+  display: flex;
+  gap: clamp(1rem, 2.5vw, 2rem);
+  width: max-content;
+  padding: 0 var(--gutter);
+  will-change: transform;
+}
+
+.card {
+  width: clamp(19rem, 34vw, 31rem);
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(236, 237, 239, 0.1);
+  background: rgba(236, 237, 239, 0.015);
+  transition: border-color 0.25s;
+}
+.card:hover { border-color: rgba(111, 227, 255, 0.45); }
+
+.card-art {
+  aspect-ratio: 16 / 10;
+  max-height: 38vh;
   display: grid;
-  grid-template-columns: 3.5rem minmax(0, 1fr) minmax(12rem, 17rem);
-  gap: 1.5rem 2.5rem;
-  align-items: start;
-  padding: clamp(1.8rem, 4vh, 2.8rem) 0;
-  border-top: 1px solid rgba(236, 237, 239, 0.1);
-}
-.project:last-child { border-bottom: 1px solid rgba(236, 237, 239, 0.1); }
-
-.project-num {
-  font: 400 0.8rem/1 var(--font-mono);
+  place-items: center;
+  border-bottom: 1px solid rgba(236, 237, 239, 0.08);
   color: var(--fg);
-  opacity: 0.4;
-  padding-top: 0.9rem;
+  overflow: hidden;
 }
+.card-art svg { width: 88%; height: 88%; transition: transform 0.5s; }
+.card:hover .card-art svg { transform: scale(1.04); }
 
-.project h3 {
-  margin: 0 0 0.8rem;
-  font: italic 600 clamp(1.9rem, 4.2vw, 3.6rem)/1 var(--font-display);
+.card-body { padding: clamp(1.2rem, 2.4vh, 1.7rem) clamp(1.2rem, 2vw, 1.7rem); }
+.card-num { font: 400 0.75rem/1 var(--font-mono); opacity: 0.4; }
+.card h3 {
+  margin: 0.6rem 0 0.7rem;
+  font: italic 600 clamp(1.6rem, 2.6vw, 2.4rem)/1.05 var(--font-display);
   letter-spacing: -0.02em;
-  transition: color 0.2s, transform 0.25s;
 }
-.project:hover h3 { color: var(--accent); transform: translateX(0.35rem); }
-
-.project-main p {
-  margin: 0;
-  max-width: 46ch;
-  font: 400 clamp(0.95rem, 1.15vw, 1.08rem)/1.6 var(--font-display);
-  color: var(--fg);
+.card-body > p:not([class]) {
+  margin: 0 0 1.1rem;
+  font: 400 clamp(0.9rem, 1.05vw, 1rem)/1.55 var(--font-display);
   opacity: 0.68;
 }
-
-.project-side { padding-top: 0.8rem; }
-.project-stack {
-  margin: 0 0 1rem;
-  font: 400 0.78rem/1.7 var(--font-mono);
-  color: var(--fg);
-  opacity: 0.5;
-}
-.project-links { margin: 0; display: flex; gap: 1.3rem; }
-.project-links a {
-  font: 400 0.78rem/1 var(--font-mono);
+.card-stack { margin: 0 0 1rem; font: 400 0.75rem/1.6 var(--font-mono); opacity: 0.5; }
+.card-links { margin: 0; display: flex; gap: 1.3rem; }
+.card-links a {
+  font: 400 0.75rem/1 var(--font-mono);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--fg);
@@ -218,14 +232,33 @@ body::before {
   opacity: 0.8;
   transition: color 0.15s, opacity 0.15s;
 }
-.project-links a:hover,
-.project-links a:focus-visible { color: var(--accent); opacity: 1; }
+.card-links a:hover,
+.card-links a:focus-visible { color: var(--accent); opacity: 1; }
 
-/* Tablets and phones: number above, then the name, description, and details stacked */
-@media (max-width: 760px) {
-  .project { grid-template-columns: 1fr; gap: 0.6rem; }
-  .project-num { padding-top: 0; }
-  .project-side { padding-top: 0.6rem; }
+.gallery-bar { height: 1px; background: rgba(236, 237, 239, 0.12); }
+.gallery-bar i {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: left;
+  transform: scaleX(0.25);
+  transition: transform 0.2s linear;
+}
+
+/* Phones and reduced motion: no pinning, just a row you swipe, card by card */
+@media (max-width: 760px), (prefers-reduced-motion: reduce) {
+  .gallery-pin { position: static; height: auto; padding: 5rem 0; }
+  .gallery-track {
+    width: auto;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 var(--gutter);
+    scrollbar-width: none;
+    will-change: auto;
+  }
+  .gallery-track::-webkit-scrollbar { display: none; }
+  .card { flex: 0 0 auto; width: min(82vw, 24rem); scroll-snap-align: start; }
+  .card-art { max-height: none; }
 }
 
 /* ---------- Contact icons, top right ---------- */
