@@ -63,10 +63,10 @@ body::before {
 }
 
 .greeting {
-  font: 400 clamp(1.05rem, 1.7vw, 1.6rem)/1 var(--font-mono);
-  letter-spacing: 0.06em;
+  font: 600 clamp(1.3rem, 2.3vw, 2.1rem)/1 var(--font-mono);
+  letter-spacing: 0.04em;
   color: var(--fg);
-  opacity: 0.7;
+  opacity: 0.9;
   margin: 0 0 1.5rem 0.3rem;
 }
 
