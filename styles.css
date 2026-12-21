@@ -14,17 +14,7 @@
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-/* Magnetic scrolling: the page always settles on a full section (cover or about).
-   Native CSS scroll snapping, so no JavaScript and no lag. */
-html {
-  scroll-behavior: smooth;
-  scroll-snap-type: y mandatory;
-}
-
-.hero,
-.about {
-  scroll-snap-align: start;
-}
+html { scroll-behavior: smooth; }
 
 body {
   background: var(--bg);
@@ -154,3 +144,21 @@ body::before {
 /* Each sentence on its own line, with a slight gap between them */
 .about p span { display: block; }
 .about p span + span { margin-top: 0.45em; }
+
+/* Typewriter: letters are hidden (but still take up space, so nothing jumps)
+   and switched on one by one. Only applies once the script has prepared them. */
+.about p.typing .ch { visibility: hidden; }
+.about p.typing .ch.on { visibility: visible; }
+.about p .ch { display: inline; margin: 0; position: relative; }
+.about p .ch.caret::after {
+  content: "";
+  position: absolute;
+  left: 100%;
+  top: 0.12em;
+  bottom: 0.08em;
+  width: 0.08em;
+  margin-left: 0.04em;
+  background: currentColor;
+  animation: caret-blink 0.9s steps(1) infinite;
+}
+@keyframes caret-blink { 50% { opacity: 0; } }

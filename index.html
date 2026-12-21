@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600&family=JetBrains+Mono:wght@400;600&family=IBM+Plex+Mono:wght@300&display=swap">
 
-  <link rel="stylesheet" href="styles.css?v=17">
+  <link rel="stylesheet" href="styles.css?v=18">
 </head>
 <body>
   <main>
@@ -82,54 +82,92 @@
     })();
   </script>
 
-  <!-- Magnetic scroll: any scroll gesture jumps a whole section up or down. -->
+  <!-- Typewriter: the first time the About paragraph comes into view (once per page load),
+       it types itself out very fast, with a short beat after each sentence. -->
   <script>
     (() => {
-      const sections = [...document.querySelectorAll('.hero, .about')];
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const p = document.querySelector('.about p');
+      const CHAR_MS = 3;        // time per letter
+      const SENTENCE_MS = 70;   // extra pause at the end of each sentence
+      const chars = [], times = [];
+      let t = 0;
+
+      // Wrap every letter in its own span so it can be shown individually.
+      p.querySelectorAll(':scope > span').forEach((sentence) => {
+        const text = sentence.textContent.replace(/\s+/g, ' ').trim();
+        sentence.textContent = '';
+        for (const c of text) {
+          const ch = document.createElement('span');
+          ch.className = 'ch';
+          ch.textContent = c;
+          sentence.appendChild(ch);
+          chars.push(ch);
+          times.push(t += CHAR_MS);
+        }
+        t += SENTENCE_MS;
+      });
+      p.classList.add('typing');
+
+      const type = () => {
+        const start = performance.now();
+        let shown = 0;
+        const step = (now) => {
+          const elapsed = now - start;
+          if (shown) chars[shown - 1].classList.remove('caret');
+          while (shown < chars.length && times[shown] <= elapsed) chars[shown++].classList.add('on');
+          if (shown) chars[shown - 1].classList.add('caret');
+          if (shown < chars.length) requestAnimationFrame(step);
+          else setTimeout(() => chars[shown - 1].classList.remove('caret'), 1800);
+        };
+        requestAnimationFrame(step);
+      };
+
+      const io = new IntersectionObserver(([e]) => {
+        if (!e.isIntersecting) return;
+        io.disconnect();
+        setTimeout(type, 250);  // let the scroll settle first
+      }, { threshold: 0.35 });
+      io.observe(p);
+    })();
+  </script>
+
+  <!-- Scrub-then-settle: between the cover and the about section the page scrolls freely,
+       so the fly-out follows your scroll (and reverses if you scroll back). Once you stop
+       or let go, it glides the rest of the way in the direction you were last moving. -->
+  <script>
+    (() => {
+      const about = document.getElementById('about');
       const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      let locked = false, quiet;
+      let lastY = scrollY, dir = 0, idle, touching = false, settling = false;
 
-      const current = () => {
-        const y = scrollY + innerHeight / 2;
-        return sections.findIndex(s => y >= s.offsetTop && y < s.offsetTop + s.offsetHeight);
+      const settle = () => {
+        const top = about.offsetTop;
+        const y = scrollY;
+        if (touching || y <= 1 || y >= top - 1) return;   // already resting on a section
+        const target = dir < 0 ? 0 : top;
+        settling = true;
+        scrollTo({ top: target, behavior: reduce ? 'instant' : 'smooth' });
       };
 
-      // Hold the lock until the gesture (incl. trackpad momentum) has died down.
-      const holdLock = () => {
-        clearTimeout(quiet);
-        quiet = setTimeout(() => { locked = false; }, 250);
-      };
+      addEventListener('scroll', () => {
+        const y = scrollY;
+        if (!settling && y !== lastY) dir = Math.sign(y - lastY);
+        lastY = y;
+        if (y <= 1 || Math.abs(y - about.offsetTop) <= 1) settling = false;
+        clearTimeout(idle);
+        idle = setTimeout(settle, 160);                     // "let go" = no scrolling for a moment
+      }, { passive: true });
 
-      const go = (dir) => {
-        const i = current();
-        const s = sections[i];
-        if (!s) return false;
-        // Let a section taller than the screen scroll normally until its edge.
-        if (dir > 0 && scrollY + innerHeight < s.offsetTop + s.offsetHeight - 2) return false;
-        if (dir < 0 && scrollY > s.offsetTop + 2) return false;
-        const next = sections[i + dir];
-        if (!next) return false;
-        locked = true;
-        next.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
-        setTimeout(holdLock, 700);
-        return true;
-      };
-
-      addEventListener('wheel', (e) => {
-        if (Math.abs(e.deltaY) < 4) return;
-        if (locked) { e.preventDefault(); holdLock(); return; }
-        if (go(Math.sign(e.deltaY))) e.preventDefault();
-      }, { passive: false });
-
-      let startY = null;
-      addEventListener('touchstart', (e) => { startY = e.touches[0].clientY; }, { passive: true });
-      addEventListener('touchmove', (e) => {
-        if (startY === null) return;
-        const dy = startY - e.touches[0].clientY;
-        if (locked) { e.preventDefault(); return; }
-        if (Math.abs(dy) > 30 && go(Math.sign(dy))) { e.preventDefault(); startY = null; }
-      }, { passive: false });
-      addEventListener('touchend', () => { startY = null; if (locked) holdLock(); });
+      // A user gesture cancels an in-progress glide so they stay in control.
+      const takeOver = () => { settling = false; };
+      addEventListener('wheel', takeOver, { passive: true });
+      addEventListener('touchstart', () => { touching = true; takeOver(); }, { passive: true });
+      addEventListener('touchend', () => {
+        touching = false;
+        clearTimeout(idle);
+        idle = setTimeout(settle, 160);
+      }, { passive: true });
     })();
   </script>
 
