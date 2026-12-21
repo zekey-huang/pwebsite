@@ -147,42 +147,70 @@
     })();
   </script>
 
-  <!-- Scrub-then-settle: between the cover and the about section the page scrolls freely,
-       so the fly-out follows your scroll (and reverses if you scroll back). Once you stop
-       or let go, it glides the rest of the way in the direction you were last moving. -->
+  <!-- Scrub-then-snap: between the cover and the about section the page follows your scroll,
+       so the fly-out tracks it (and reverses if you scroll back). The moment you let go,
+       it glides to whichever section fills more of the screen. -->
   <script>
     (() => {
       const about = document.getElementById('about');
       const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      let lastY = scrollY, dir = 0, idle, touching = false, settling = false;
+      const ease = (t) => 1 - Math.pow(1 - t, 3);
+      let idle, quiet, raf = 0, gliding = false, absorbing = false, touching = false;
+      let deltas = [], lastWheelAt = 0;
 
+      const inZone = (y) => y > 1 && y < about.offsetTop - 1;
+
+      const stopGlide = () => { cancelAnimationFrame(raf); gliding = false; };
+
+      // Glide to the nearer section: past halfway goes to About, otherwise back to the cover.
       const settle = () => {
-        const top = about.offsetTop;
-        const y = scrollY;
-        if (touching || y <= 1 || y >= top - 1) return;   // already resting on a section
-        const target = dir < 0 ? 0 : top;
-        settling = true;
-        scrollTo({ top: target, behavior: reduce ? 'instant' : 'smooth' });
+        clearTimeout(idle);
+        const top = about.offsetTop, from = scrollY;
+        if (touching || gliding || !inZone(from)) return;
+        const to = from > top / 2 ? top : 0;
+        if (reduce) { scrollTo({ top: to, behavior: 'instant' }); return; }
+        const dur = 260 + 320 * Math.abs(to - from) / top;
+        const t0 = performance.now();
+        gliding = absorbing = true;
+        const step = (now) => {
+          const k = Math.min(1, (now - t0) / dur);
+          scrollTo({ top: from + (to - from) * ease(k), behavior: 'instant' });
+          if (k < 1) { raf = requestAnimationFrame(step); return; }
+          gliding = false;
+          clearTimeout(quiet);
+          quiet = setTimeout(() => { absorbing = false; }, 140);   // stop swallowing once momentum is gone
+        };
+        raf = requestAnimationFrame(step);
       };
 
+      addEventListener('wheel', (e) => {
+        const now = performance.now();
+        // Swallow the leftover trackpad momentum during and right after a glide.
+        if (absorbing) {
+          e.preventDefault();
+          clearTimeout(quiet);
+          quiet = setTimeout(() => { if (!gliding) absorbing = false; }, 140);
+          return;
+        }
+        if (now - lastWheelAt > 120) deltas = [];   // a new gesture
+        lastWheelAt = now;
+        deltas.push(Math.abs(e.deltaY));
+        // Trackpad release: once the fingers lift, the deltas shrink steadily (momentum).
+        const n = deltas.length;
+        if (n >= 5 && deltas[n - 1] < deltas[n - 2] && deltas[n - 2] < deltas[n - 3] && deltas[n - 3] < deltas[n - 4]) {
+          requestAnimationFrame(settle);
+        }
+      }, { passive: false });
+
+      // Mouse wheels and anything else: settle as soon as scrolling pauses.
       addEventListener('scroll', () => {
-        const y = scrollY;
-        if (!settling && y !== lastY) dir = Math.sign(y - lastY);
-        lastY = y;
-        if (y <= 1 || Math.abs(y - about.offsetTop) <= 1) settling = false;
+        if (gliding || touching) return;
         clearTimeout(idle);
-        idle = setTimeout(settle, 160);                     // "let go" = no scrolling for a moment
+        idle = setTimeout(settle, 90);
       }, { passive: true });
 
-      // A user gesture cancels an in-progress glide so they stay in control.
-      const takeOver = () => { settling = false; };
-      addEventListener('wheel', takeOver, { passive: true });
-      addEventListener('touchstart', () => { touching = true; takeOver(); }, { passive: true });
-      addEventListener('touchend', () => {
-        touching = false;
-        clearTimeout(idle);
-        idle = setTimeout(settle, 160);
-      }, { passive: true });
+      addEventListener('touchstart', () => { touching = true; stopGlide(); absorbing = false; }, { passive: true });
+      addEventListener('touchend', () => { touching = false; settle(); }, { passive: true });
     })();
   </script>
 
