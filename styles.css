@@ -13,6 +13,8 @@
   --font-barlow: "Barlow Condensed", system-ui, sans-serif;
   --font-serif: "Instrument Serif", Georgia, serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-type: "Courier Prime", "Courier New", monospace;   /* typewriter, for the about paragraph */
+  --gutter: clamp(1.5rem, 6vw, 7rem);                       /* shared left/right page margin */
 
   --font-display: var(--font-syne);
 }
@@ -27,14 +29,13 @@
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-html, body { height: 100%; }
+html { scroll-behavior: smooth; }
 
 body {
   background: var(--bg);
   color: var(--fg);
   font-family: var(--font-mono);
   -webkit-font-smoothing: antialiased;
-  overflow: hidden;
 }
 
 /* A very faint glow so the black has some depth. Pure CSS, no images, no animation. */
@@ -53,7 +54,7 @@ body::before {
   min-height: 100dvh;
   display: flex;
   align-items: center;            /* vertical middle */
-  padding-left: clamp(1.5rem, 6vw, 7rem);  /* left side */
+  padding-left: var(--gutter);    /* left side */
 }
 
 /* Nudges the name block up from dead-center toward the upper left */
@@ -62,11 +63,11 @@ body::before {
 }
 
 .greeting {
-  font: 400 clamp(0.8rem, 1.1vw, 1rem)/1 var(--font-mono);
-  letter-spacing: 0.08em;
+  font: 400 clamp(1.05rem, 1.7vw, 1.6rem)/1 var(--font-mono);
+  letter-spacing: 0.06em;
   color: var(--fg);
-  opacity: 0.6;
-  margin: 0 0 1.25rem 0.4rem;
+  opacity: 0.7;
+  margin: 0 0 1.5rem 0.3rem;
 }
 
 .name {
@@ -91,9 +92,9 @@ body::before {
 /* ---------- Right-side words ---------- */
 .tagline {
   position: absolute;
-  right: clamp(1.5rem, 8vw, 9rem);
-  top: 50%;
-  transform: translateY(-50%);
+  right: var(--gutter);
+  bottom: clamp(4rem, 15vh, 10rem);   /* lower right, clear of the name */
+  max-width: 21rem;
   text-align: right;
 }
 
@@ -117,12 +118,45 @@ body::before {
 
 /* On phones, drop the words below the name so they don't overlap it */
 @media (max-width: 760px) {
-  .tagline { top: auto; bottom: 18%; transform: none; }
+  .tagline { max-width: 17rem; }
+}
+
+/* ---------- Scroll hint ---------- */
+.scroll-hint {
+  position: absolute;
+  left: var(--gutter);
+  bottom: 1.25rem;
+  font: 400 0.7rem/1 var(--font-mono);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+.scroll-hint:hover { color: var(--fg); }
+
+/* ---------- About ---------- */
+.about {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  padding: 6rem var(--gutter);
+}
+
+.about p {
+  font-family: var(--font-type);
+  font-size: clamp(1.3rem, 3vw, 3rem);
+  line-height: 1.45;
+  max-width: 54ch;
+  color: var(--fg);
 }
 
 /* ---------- Font picker ---------- */
 .font-picker {
-  position: fixed;
+  position: absolute;
   right: 1.25rem;
   bottom: 1.25rem;
   display: flex;
@@ -144,3 +178,8 @@ body::before {
 
 .font-picker button:hover { color: var(--fg); }
 .font-picker button.active { color: var(--accent); }
+
+/* The font picker is a testing tool; hide it on phones (must come after the rule above) */
+@media (max-width: 760px) {
+  .font-picker { display: none; }
+}

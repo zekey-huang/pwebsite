@@ -10,36 +10,51 @@
   <!-- Fonts: browsers only download the font that's actually in use, so listing several stays fast. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700&family=Chakra+Petch:ital,wght@1,700&family=Exo+2:ital,wght@1,800&family=Instrument+Serif:ital@1&family=Saira:ital,wght@1,800&family=Syne:wght@600&family=JetBrains+Mono:wght@400&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700&family=Chakra+Petch:ital,wght@1,700&family=Exo+2:ital,wght@1,800&family=Instrument+Serif:ital@1&family=Saira:ital,wght@1,800&family=Syne:wght@600&family=JetBrains+Mono:wght@400&family=Courier+Prime:ital,wght@0,400;1,400&display=swap">
 
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body>
-  <main class="hero">
-    <div class="intro">
-      <p class="greeting">Hi, I am</p>
-      <h1 class="name">
-        <span class="first">Zekey</span>
-        <span class="last">Huang</span>
-      </h1>
-    </div>
+  <main>
+    <section class="hero">
+      <div class="intro">
+        <p class="greeting">Hi, I'm</p>
+        <h1 class="name">
+          <span class="first">Zekey</span>
+          <span class="last">Huang</span>
+        </h1>
+      </div>
 
-    <!-- Placeholder words: swap in your own -->
-    <aside class="tagline">
-      <p class="role">Software Engineer</p>
-      <p class="line">Building fast, quiet,<br>precise software.</p>
-    </aside>
+      <aside class="tagline">
+        <p class="role">Societal visionary,</p>
+        <p class="line">Building a future where energy is boundless and society thrives in abundance and enjoyment</p>
+      </aside>
+
+      <a class="scroll-hint" href="#about">Scroll &darr;</a>
+
+      <!-- Font picker: click a label or press 1–6. Delete this <nav> + the script once you settle on one. -->
+      <nav class="font-picker" aria-label="Choose display font">
+        <button data-font="syne">1 Syne</button>
+        <button data-font="exo">2 Exo 2</button>
+        <button data-font="chakra">3 Chakra Petch</button>
+        <button data-font="saira">4 Saira</button>
+        <button data-font="barlow">5 Barlow Cond.</button>
+        <button data-font="serif">6 Instrument Serif</button>
+      </nav>
+    </section>
+
+    <!-- About: draft intro, rewrite in your own words -->
+    <section class="about" id="about">
+      <p>
+        Hi, I am Zekey. I build software, but what I'm really chasing is bigger than code:
+        a world where energy is clean, cheap and practically limitless, and where that abundance
+        shows up in everyday life as more time, more freedom and more joy. I'm drawn to the hard
+        problems where technology meets society, and I like turning ambitious ideas into things
+        that actually work. This is where I'll share what I'm building, what I'm learning, and
+        where I think we're headed.
+      </p>
+    </section>
   </main>
-
-  <!-- Font picker: click a label or press 1–6. Delete this <nav> + the script once you settle on one. -->
-  <nav class="font-picker" aria-label="Choose display font">
-    <button data-font="syne">1 Syne</button>
-    <button data-font="exo">2 Exo 2</button>
-    <button data-font="chakra">3 Chakra Petch</button>
-    <button data-font="saira">4 Saira</button>
-    <button data-font="barlow">5 Barlow Cond.</button>
-    <button data-font="serif">6 Instrument Serif</button>
-  </nav>
 
   <script>
     (() => {
