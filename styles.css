@@ -24,23 +24,13 @@ body {
 
 .greeting, .name span, .tagline, .meta { will-change: transform, opacity; }
 
-/* Behind everything: two faint spider webs in opposite corners, plus a soft glow so the
-   black has some depth. Fixed in place, no animation. */
+/* A very faint glow so the black has some depth. Pure CSS, no images, no animation. */
 body::before {
   content: "";
   position: fixed;
   inset: 0;
-  z-index: -1;
-  will-change: transform;                 /* own layer, so typing and scrolling never redraw the webs */
   pointer-events: none;
-  --web: clamp(34rem, 78vmax, 80rem);     /* web size; each fades out toward its own edge */
-  background:
-    url("web-1.svg") calc(var(--web) * -0.36) calc(var(--web) * -0.38) / var(--web) no-repeat,
-    url("web-2.svg") right calc(var(--web) * -0.32) bottom calc(var(--web) * -0.36) / calc(var(--web) * 0.9) no-repeat,
-    radial-gradient(60vmax 60vmax at 15% 50%, rgba(111, 227, 255, 0.05), transparent 60%);
-}
-@media (max-width: 760px) {
-  body::before { --web: 25rem; }          /* smaller on phones, so the centers stay clear of the text */
+  background: radial-gradient(60vmax 60vmax at 15% 50%, rgba(111, 227, 255, 0.05), transparent 60%);
 }
 
 /* ---------- Hero ---------- */
