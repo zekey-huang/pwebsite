@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
 
-  <link rel="stylesheet" href="styles.css?v=29">
+  <link rel="stylesheet" href="styles.css?v=30">
 </head>
 <body>
   <main>
@@ -62,113 +62,69 @@
       </p>
     </section>
 
-    <!-- Projects: the section pins in place and scrolling down slides the cards sideways.
-         On phones (and with reduced motion) it's a plain swipeable row instead. -->
+    <!-- Projects: a row of cards you swipe sideways; the line underneath shows where you are. -->
     <section class="gallery" id="projects" aria-label="Projects">
-      <div class="gallery-pin">
-        <div class="gallery-track">
-          <article class="card">
-            <div class="card-body">
-              <h3>Mt. Sinai Bagel &amp; Deli</h3>
-              <p>The full website for a Long Island bagel shop: an online menu, catering, hours and directions, and a free-bagel sign-up.</p>
-              <p class="card-stack">Next.js · TypeScript · Supabase</p>
-              <p class="card-links">
-              <a href="https://bageldeli.vercel.app" target="_blank" rel="noopener">Live ↗</a>
-              <a href="https://github.com/zekey-huang/bageldeli" target="_blank" rel="noopener">Code ↗</a>
-              </p>
-            </div>
-          </article>
-          <article class="card">
-            <div class="card-body">
-              <h3>Unison</h3>
-              <p>Getting a room full of phones to play the same song at the exact same moment, built in the open with a devlog.</p>
-              <p class="card-stack">Node.js · WebSockets · In progress</p>
-              <p class="card-links">
-              <a href="https://github.com/zekey-huang/unison" target="_blank" rel="noopener">Code ↗</a>
-              </p>
-            </div>
-          </article>
-          <article class="card">
-            <div class="card-body">
-              <h3>CKCRM</h3>
-              <p>A lead-pipeline CRM for a car detailing business, built on top of the Google Sheet the owner already uses.</p>
-              <p class="card-stack">Python · Flask · Google Sheets API</p>
-              <p class="card-links">
-              <a href="https://github.com/zekey-huang/CKCRM" target="_blank" rel="noopener">Code ↗</a>
-              </p>
-            </div>
-          </article>
-          <article class="card">
-            <div class="card-body">
-              <h3>AIQ</h3>
-              <p>Bond intelligence from SEC filings, where every number is proved by Lean before it’s shown. Cerebras × Gemma hackathon.</p>
-              <p class="card-stack">Python · Gemma · Cerebras · Lean</p>
-              <p class="card-links">
-              <a href="https://github.com/zekey-huang/gemma-demo" target="_blank" rel="noopener">Code ↗</a>
-              </p>
-            </div>
-          </article>
-        </div>
-        <div class="gallery-bar" aria-hidden="true"><i></i></div>
+      <div class="gallery-track">
+        <article class="card">
+          <div class="card-body">
+            <h3>Mt. Sinai Bagel &amp; Deli</h3>
+            <p>The full website for a Long Island bagel shop: an online menu, catering, hours and directions, and a free-bagel sign-up.</p>
+            <p class="card-stack">Next.js · TypeScript · Supabase</p>
+            <p class="card-links">
+            <a href="https://bageldeli.vercel.app" target="_blank" rel="noopener">Live ↗</a>
+            <a href="https://github.com/zekey-huang/bageldeli" target="_blank" rel="noopener">Code ↗</a>
+            </p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-body">
+            <h3>Unison</h3>
+            <p>Getting a room full of phones to play the same song at the exact same moment, built in the open with a devlog.</p>
+            <p class="card-stack">Node.js · WebSockets · In progress</p>
+            <p class="card-links">
+            <a href="https://github.com/zekey-huang/unison" target="_blank" rel="noopener">Code ↗</a>
+            </p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-body">
+            <h3>CKCRM</h3>
+            <p>A lead-pipeline CRM for a car detailing business, built on top of the Google Sheet the owner already uses.</p>
+            <p class="card-stack">Python · Flask · Google Sheets API</p>
+            <p class="card-links">
+            <a href="https://github.com/zekey-huang/CKCRM" target="_blank" rel="noopener">Code ↗</a>
+            </p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-body">
+            <h3>AIQ</h3>
+            <p>Bond intelligence from SEC filings, where every number is proved by Lean before it’s shown. Cerebras × Gemma hackathon.</p>
+            <p class="card-stack">Python · Gemma · Cerebras · Lean</p>
+            <p class="card-links">
+            <a href="https://github.com/zekey-huang/gemma-demo" target="_blank" rel="noopener">Code ↗</a>
+            </p>
+          </div>
+        </article>
       </div>
+      <div class="gallery-bar" aria-hidden="true"><i></i></div>
     </section>
   </main>
 
-  <!-- Gallery: while the section is pinned, scrolling moves the cards sideways, locked 1:1 to
-       the scroll position so it never lags behind your fingers. Sideways trackpad swipes work too:
-       they're turned into the same scroll, so either direction of swipe drives the cards. -->
+  <!-- Gallery: fill the line under the cards as you swipe through them. -->
   <script>
     (() => {
-      const sec = document.querySelector('.gallery');
-      const track = sec.querySelector('.gallery-track');
-      const bar = sec.querySelector('.gallery-bar i');
+      const track = document.querySelector('.gallery-track');
+      const bar = document.querySelector('.gallery-bar i');
       const n = track.children.length;
-      const pinned = matchMedia('(min-width: 761px) and (prefers-reduced-motion: no-preference)');
-      let max = 0, raf = 0;
-
-      const show = (progress) => {
+      const show = () => {
+        const room = track.scrollWidth - track.clientWidth;
+        const progress = room > 0 ? Math.min(1, track.scrollLeft / room) : 1;
         bar.style.transform = `scaleX(${(1 + progress * (n - 1)) / n})`;
       };
-      const draw = () => {
-        raf = 0;
-        const x = Math.min(max, Math.max(0, scrollY - sec.offsetTop));
-        track.style.transform = `translate3d(${-x}px, 0, 0)`;
-        show(max ? x / max : 0);
-      };
-      const measure = () => {
-        if (!pinned.matches) {
-          sec.style.height = ''; track.style.transform = '';
-          return;
-        }
-        max = Math.max(0, track.scrollWidth - document.documentElement.clientWidth);
-        sec.style.height = `${innerHeight + max}px`;   // extra scroll room = how far the cards travel
-        draw();
-      };
-
-      addEventListener('scroll', () => {
-        if (pinned.matches && !raf) raf = requestAnimationFrame(draw);
-      }, { passive: true });
-
-      // A sideways swipe over the pinned gallery scrolls the page instead, which slides the cards.
-      // (Otherwise the browser ignores it, or treats a leftward swipe as "go back a page".)
-      addEventListener('wheel', (e) => {
-        if (!pinned.matches || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
-        const r = sec.getBoundingClientRect();
-        if (r.top > 1 || r.bottom < innerHeight - 1) return;   // only while it's pinned
-        e.preventDefault();
-        scrollBy({ top: e.deltaX * (e.deltaMode === 1 ? 40 : 1), behavior: 'instant' });
-      }, { passive: false });
-
-      // Phones: the row is swiped directly, so just follow it for the progress bar.
-      track.addEventListener('scroll', () => {
-        if (pinned.matches) return;
-        const room = track.scrollWidth - track.clientWidth;
-        show(room ? track.scrollLeft / room : 0);
-      }, { passive: true });
-      addEventListener('resize', measure, { passive: true });
-      pinned.addEventListener('change', measure);
-      document.fonts.ready.then(measure);
-      measure();
+      track.addEventListener('scroll', show, { passive: true });
+      addEventListener('resize', show, { passive: true });
+      show();
     })();
   </script>
 

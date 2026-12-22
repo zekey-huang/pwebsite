@@ -148,32 +148,29 @@ body::before {
 }
 @keyframes caret-blink { 50% { opacity: 0; } }
 
-/* ---------- Projects: pinned sideways gallery ---------- */
-.gallery { position: relative; }
-
-.gallery-pin {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  height: 100dvh;
-  overflow: hidden;
+/* ---------- Projects: a row of cards you swipe sideways ---------- */
+.gallery {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: clamp(1.5rem, 4vh, 2.8rem);
+  gap: clamp(1.5rem, 4vh, 2.5rem);
+  padding: clamp(5rem, 14vh, 9rem) 0;
 }
-
-.gallery-bar { margin: 0 var(--gutter); }
 
 .gallery-track {
   display: flex;
   gap: clamp(1rem, 2.5vw, 2rem);
-  width: max-content;
+  overflow-x: auto;
   padding: 0 var(--gutter);
-  will-change: transform;
+  scroll-padding: 0 var(--gutter);
+  scroll-snap-type: x mandatory;     /* each swipe settles on a card */
+  overscroll-behavior-x: contain;    /* swiping past the end doesn't trigger "go back" */
+  scrollbar-width: none;
 }
+.gallery-track::-webkit-scrollbar { display: none; }
 
 .card {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
   width: clamp(19rem, 34vw, 31rem);
   display: flex;
   flex-direction: column;
@@ -214,7 +211,7 @@ body::before {
 .card-links a:hover,
 .card-links a:focus-visible { color: var(--accent); opacity: 1; }
 
-.gallery-bar { height: 1px; background: rgba(236, 237, 239, 0.12); }
+.gallery-bar { height: 1px; margin: 0 var(--gutter); background: rgba(236, 237, 239, 0.12); }
 .gallery-bar i {
   display: block;
   height: 100%;
@@ -223,19 +220,8 @@ body::before {
   transform: scaleX(0.25);
 }
 
-/* Phones and reduced motion: no pinning, just a row you swipe, card by card */
-@media (max-width: 760px), (prefers-reduced-motion: reduce) {
-  .gallery-pin { position: static; height: auto; padding: 5rem 0; }
-  .gallery-track {
-    width: auto;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-padding: 0 var(--gutter);
-    scrollbar-width: none;
-    will-change: auto;
-  }
-  .gallery-track::-webkit-scrollbar { display: none; }
-  .card { flex: 0 0 auto; width: min(82vw, 24rem); scroll-snap-align: start; }
+@media (max-width: 760px) {
+  .card { width: min(82vw, 24rem); }
 }
 
 /* ---------- Contact icons, top right ---------- */
