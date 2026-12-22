@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
 
-  <link rel="stylesheet" href="styles.css?v=30">
+  <link rel="stylesheet" href="styles.css?v=33">
 </head>
 <body>
   <main>
@@ -62,71 +62,56 @@
       </p>
     </section>
 
-    <!-- Projects: a row of cards you swipe sideways; the line underneath shows where you are. -->
+    <!-- Projects: a row of cover panels you swipe sideways, ending in a link to GitHub. -->
     <section class="gallery" id="projects" aria-label="Projects">
       <div class="gallery-track">
         <article class="card">
-          <div class="card-body">
+          <a class="card-panel" href="https://bageldeli.vercel.app" data-goatcounter-click="bageldeli-live" data-goatcounter-title="Bagel Deli: live site" target="_blank" rel="noopener">
+            <img src="covers/bageldeli.webp" alt="Bagel Deli Website: live site, home page" width="1000" height="562" loading="lazy" decoding="async">
+          </a>
+          <div class="card-caption">
             <h3>Bagel Deli Website</h3>
-            <p>A marketing website for a Long Island bagel shop, creating online traffic and expanding the owner’s reach. Customers can place orders online and sign up for discounts.</p>
-            <p class="card-stack">Next.js · TypeScript · Supabase</p>
-            <p class="card-links">
-            <a href="https://bageldeli.vercel.app" data-goatcounter-click="bageldeli-live" data-goatcounter-title="Bagel Deli: live site" target="_blank" rel="noopener">Live ↗</a>
+            <span>Live site</span>
             <a href="https://github.com/zekey-huang/bageldeli" data-goatcounter-click="bageldeli-code" data-goatcounter-title="Bagel Deli: code" target="_blank" rel="noopener">Code ↗</a>
-            </p>
           </div>
+          <p>A marketing website for a Long Island bagel shop, creating online traffic and expanding the owner’s reach. Customers can place orders online and sign up for discounts.</p>
         </article>
         <article class="card">
-          <div class="card-body">
+          <a class="card-panel" href="https://github.com/zekey-huang/unison" data-goatcounter-click="unison-code" data-goatcounter-title="Unison: code" target="_blank" rel="noopener">
+            <img src="covers/unison.webp" alt="Unison: code on GitHub, join screen" width="1000" height="562" loading="lazy" decoding="async">
+          </a>
+          <div class="card-caption">
             <h3>Unison</h3>
-            <p>A music streaming application that lets multiple phones play the same song at the same time from their own speakers, amplifying the audio with negligible lag.</p>
-            <p class="card-stack">Node.js · WebSockets · In progress</p>
-            <p class="card-links">
-            <a href="https://github.com/zekey-huang/unison" data-goatcounter-click="unison-code" data-goatcounter-title="Unison: code" target="_blank" rel="noopener">Code ↗</a>
-            </p>
+            <span>In progress</span>
           </div>
+          <p>A music streaming application that lets multiple phones play the same song at the same time from their own speakers, amplifying the audio with negligible lag.</p>
         </article>
         <article class="card">
-          <div class="card-body">
+          <a class="card-panel" href="https://github.com/zekey-huang/CKCRM" data-goatcounter-click="ckcrm-code" data-goatcounter-title="CKCRM: code" target="_blank" rel="noopener">
+            <img src="covers/ckcrm.webp" alt="CKCRM: code on GitHub, client dashboard with sample leads" width="1000" height="562" loading="lazy" decoding="async">
+          </a>
+          <div class="card-caption">
             <h3>CKCRM</h3>
-            <p>A lead-pipeline CRM for a car detailing business, and the foundation Relay is built on top of.</p>
-            <p class="card-stack">Python · Flask · Google Sheets API</p>
-            <p class="card-links">
-            <a href="https://github.com/zekey-huang/CKCRM" data-goatcounter-click="ckcrm-code" data-goatcounter-title="CKCRM: code" target="_blank" rel="noopener">Code ↗</a>
-            </p>
+            <span>Client project</span>
           </div>
+          <p>A lead-pipeline CRM for a car detailing business, and the foundation Relay is built on top of.</p>
         </article>
         <article class="card">
-          <div class="card-body">
+          <a class="card-panel" href="https://github.com/zekey-huang/gemma-demo" data-goatcounter-click="bond-intelligence-code" data-goatcounter-title="Bond Intelligence: code" target="_blank" rel="noopener">
+            <img src="covers/bond-intelligence.webp" alt="Bond Intelligence: code on GitHub, bond graph explorer" width="1000" height="562" loading="lazy" decoding="async">
+          </a>
+          <div class="card-caption">
             <h3>Bond Intelligence</h3>
-            <p>A latency comparison between inference providers on SEC bond research, checked with Lean.</p>
-            <p class="card-stack">Python · Gemma · Cerebras · Lean</p>
-            <p class="card-links">
-            <a href="https://github.com/zekey-huang/gemma-demo" data-goatcounter-click="bond-intelligence-code" data-goatcounter-title="Bond Intelligence: code" target="_blank" rel="noopener">Code ↗</a>
-            </p>
+            <span>Hackathon project</span>
           </div>
+          <p>A latency comparison between inference providers on SEC bond research, checked with Lean.</p>
         </article>
+        <a class="card card-more" href="https://github.com/zekey-huang" data-goatcounter-click="see-more-work" data-goatcounter-title="See more work" target="_blank" rel="noopener">
+          <span>See more work <i aria-hidden="true">→</i></span>
+        </a>
       </div>
-      <div class="gallery-bar" aria-hidden="true"><i></i></div>
     </section>
   </main>
-
-  <!-- Gallery: fill the line under the cards as you swipe through them. -->
-  <script>
-    (() => {
-      const track = document.querySelector('.gallery-track');
-      const bar = document.querySelector('.gallery-bar i');
-      const n = track.children.length;
-      const show = () => {
-        const room = track.scrollWidth - track.clientWidth;
-        const progress = room > 0 ? Math.min(1, track.scrollLeft / room) : 1;
-        bar.style.transform = `scaleX(${(1 + progress * (n - 1)) / n})`;
-      };
-      track.addEventListener('scroll', show, { passive: true });
-      addEventListener('resize', show, { passive: true });
-      show();
-    })();
-  </script>
 
   <!-- Fly-out: as you scroll, "Hi, I'm" lifts away, then Zekey exits left and Huang exits right.
        Tied to scroll position, so scrolling back up reverses it. The motion chases the scroll
