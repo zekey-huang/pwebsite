@@ -22,7 +22,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-.greeting, .name span, .tagline, .meta { will-change: transform, opacity; }
+.greeting, .name .ltr, .tagline, .meta { will-change: transform; }
 
 /* A very faint glow so the black has some depth. Pure CSS, no images, no animation. */
 body::before {
@@ -36,7 +36,13 @@ body::before {
 /* ---------- Hero ---------- */
 .hero {
   position: relative;
-  overflow-x: clip;               /* the name slides off-screen sideways without widening the page */
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.stage {
+  position: relative;
+  overflow: clip;                 /* things get dragged off-screen without widening the page */
   min-height: 100vh;
   min-height: 100dvh;
   display: flex;
@@ -44,7 +50,22 @@ body::before {
   padding-left: var(--gutter);    /* ...left */
   padding-bottom: clamp(3rem, 11vh, 8rem);
 }
+/* The cover holds still while the webs pull it apart (set by webs.js) */
+.hero.pinned .stage { position: fixed; top: 0; left: 0; width: 100%; }
 
+/* The webs. "difference" makes them white on black and dark where they cross a letter. */
+.webs {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 5;
+  pointer-events: none;
+  mix-blend-mode: difference;
+}
+.webs[hidden] { display: none; }
 
 .greeting {
   font: italic 500 clamp(1.4rem, 2.5vw, 2.3rem)/1 var(--font-display);
@@ -64,6 +85,7 @@ body::before {
 }
 
 .name span { display: block; }    /* first name stacked on top of last name */
+.name .ltr { display: inline-block; }
 
 .name .last {
   padding-left: 0.35em;           /* slight offset for a dynamic, forward-leaning feel */

@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
 
-  <link rel="stylesheet" href="styles.css?v=34">
+  <link rel="stylesheet" href="styles.css?v=35">
 </head>
 <body>
   <main>
@@ -30,6 +30,7 @@
       </a>
     </nav>
     <section class="hero">
+      <div class="stage">
       <div class="intro">
         <p class="greeting">Hi, I'm</p>
         <h1 class="name">
@@ -45,8 +46,7 @@
       <aside class="tagline">
         <p class="line">Building a future where energy is boundless and society thrives in abundance and enjoyment</p>
       </aside>
-
-
+      </div>
     </section>
 
     <!-- About -->
@@ -113,60 +113,8 @@
     </section>
   </main>
 
-  <!-- Fly-out: as you scroll, "Hi, I'm" lifts away, then Zekey exits left and Huang exits right.
-       Tied to scroll position, so scrolling back up reverses it. The motion chases the scroll
-       position a little each frame, so even chunky mouse-wheel steps come out as one smooth glide.
-       Transforms and opacity only, which the GPU handles without repainting the page. -->
-  <script>
-    (() => {
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      const hero = document.querySelector('.hero');
-      const hi = document.querySelector('.greeting');
-      const first = document.querySelector('.name .first');
-      const last = document.querySelector('.name .last');
-      const tag = document.querySelector('.tagline');
-      const meta = document.querySelector('.meta');
-      const clamp = (v) => Math.min(1, Math.max(0, v));
-      const ease = (t) => 1 - Math.pow(1 - t, 3);              // moves right away, then eases to a stop
-      const part = (p, a, b) => ease(clamp((p - a) / (b - a))); // progress within [a, b]
-      const FOLLOW = 0.22;     // share of the remaining distance covered per 60 Hz frame
-
-      let span = hero.offsetHeight * 0.6;
-      addEventListener('resize', () => { span = hero.offsetHeight * 0.6; }, { passive: true });
-
-      const target = () => clamp(scrollY / span);
-      let p = target(), raf = 0, lastT = 0;
-
-      const draw = () => {
-        const h = part(p, 0, 0.35);     // greeting goes first
-        const n = part(p, 0.03, 1);     // the name splits almost immediately
-        hi.style.transform = `translate3d(0, ${-h * 40}vh, 0)`;
-        hi.style.opacity = 1 - h;
-        meta.style.opacity = 1 - h;
-        meta.style.transform = `translate3d(0, ${h * 6}vh, 0)`;
-        first.style.transform = `translate3d(${-n * 110}vw, 0, 0)`;
-        last.style.transform = `translate3d(${n * 110}vw, 0, 0)`;
-        tag.style.opacity = 1 - part(p, 0, 0.5);
-      };
-
-      const tick = (now) => {
-        const dt = lastT ? Math.min(64, now - lastT) : 16.7;
-        lastT = now;
-        const goal = target();
-        // Same feel at 60, 120 or 144 Hz: scale the step by how long this frame took.
-        p += (goal - p) * (1 - Math.pow(1 - FOLLOW, dt / 16.7));
-        if (Math.abs(goal - p) < 0.0005) p = goal;
-        draw();
-        if (p !== goal) raf = requestAnimationFrame(tick);
-        else { raf = 0; lastT = 0; }
-      };
-
-      addEventListener('scroll', () => {
-        if (!raf) raf = requestAnimationFrame(tick);
-      }, { passive: true });
-      draw();
-    })();
-  </script>
+  <!-- Web fly-out: webs shoot in, grab the letters and drag the cover off-screen as you scroll. -->
+  <script src="webs.js?v=2"></script>
 
   <!-- Typewriter: the first time the About paragraph comes into view (once per page load),
        it types itself out quickly, with a short beat after each sentence. -->
